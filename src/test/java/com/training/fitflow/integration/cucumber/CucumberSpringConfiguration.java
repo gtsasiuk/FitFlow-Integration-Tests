@@ -12,7 +12,6 @@ import org.springframework.context.ConfigurableApplicationContext;
 @CucumberContextConfiguration
 @Getter
 public class CucumberSpringConfiguration {
-
     private static ConfigurableApplicationContext mainContext;
     private static ConfigurableApplicationContext workloadContext;
 

@@ -8,7 +8,6 @@ import io.cucumber.java.Before;
 import io.restassured.RestAssured;
 
 public class Hooks {
-
     private final CucumberSpringConfiguration config;
 
     public Hooks(CucumberSpringConfiguration config) {
