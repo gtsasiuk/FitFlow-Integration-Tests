@@ -3,11 +3,29 @@
   <component name="GradleSettings">
     <option name="linkedExternalProjectsSettings">
       <GradleProjectSettings>
+        <compositeConfiguration>
+          <compositeBuild compositeDefinitionSource="SCRIPT">
+            <builds>
+              <build path="$PROJECT_DIR$/../FitFlow" name="fitflow">
+                <projects>
+                  <project path="$PROJECT_DIR$/../FitFlow" />
+                </projects>
+              </build>
+              <build path="$PROJECT_DIR$/../fitflow-workload-service" name="workload-service">
+                <projects>
+                  <project path="$PROJECT_DIR$/../fitflow-workload-service" />
+                </projects>
+              </build>
+            </builds>
+          </compositeBuild>
+        </compositeConfiguration>
         <option name="distributionType" value="LOCAL" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="modules">
           <set>
+            <option value="$PROJECT_DIR$/../FitFlow" />
             <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/../fitflow-workload-service" />
           </set>
         </option>
         <option name="myGradleHome" value="D:\Gradle\gradle-9.4.0" />

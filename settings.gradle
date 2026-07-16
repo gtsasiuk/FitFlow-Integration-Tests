@@ -1,1 +1,12 @@
 rootProject.name = 'fitflow-integration-tests'
+
+includeBuild('../FitFlow') {
+    dependencySubstitution {
+        substitute module('com.training.fitflow:fitflow') using project(':')
+    }
+}
+includeBuild('../fitflow-workload-service') {
+    dependencySubstitution {
+        substitute module('com.training.fitflow:fitflow-workload-service') using project(':')
+    }
+}
