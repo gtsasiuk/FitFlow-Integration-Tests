@@ -9,6 +9,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
+import lombok.RequiredArgsConstructor;
 import org.awaitility.Awaitility;
 
 import java.time.Duration;
@@ -17,15 +18,9 @@ import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@RequiredArgsConstructor
 public class TrainingWorkloadIntegrationSteps {
-
-    private final CucumberSpringConfiguration config;
     private final TestContext testContext;
-
-    public TrainingWorkloadIntegrationSteps(CucumberSpringConfiguration config, TestContext testContext) {
-        this.config = config;
-        this.testContext = testContext;
-    }
 
     @Given("a trainee {string} exists in the main service")
     public void aTraineeExistsInMainService(String username) {
@@ -34,7 +29,7 @@ public class TrainingWorkloadIntegrationSteps {
         body.put("lastName", capitalize(username.split("\\.")[1]));
 
         var response = RestAssured.given()
-                .port(config.getMainServicePort())
+                .port(testContext.getMainServicePort())
                 .contentType(ContentType.JSON)
                 .body(body)
                 .post("/api/v1/trainees");
@@ -46,7 +41,7 @@ public class TrainingWorkloadIntegrationSteps {
     @Given("a trainer {string} with specialization {string} exists in the main service")
     public void aTrainerExistsInMainService(String username, String specializationName) {
         TrainingTypeRepository trainingTypeRepository =
-                config.getMainContext().getBean(TrainingTypeRepository.class);
+                testContext.getMainContext().getBean(TrainingTypeRepository.class);
 
         TrainingType type = trainingTypeRepository.findAll().stream()
                 .filter(t -> t.getName().equalsIgnoreCase(specializationName))
@@ -59,7 +54,7 @@ public class TrainingWorkloadIntegrationSteps {
         body.put("specializationId", type.getId());
 
         var response = RestAssured.given()
-                .port(config.getMainServicePort())
+                    .port(testContext.getMainServicePort())
                 .contentType(ContentType.JSON)
                 .body(body)
                 .post("/api/v1/trainers");
@@ -78,7 +73,7 @@ public class TrainingWorkloadIntegrationSteps {
         body.put("trainingDuration", minutes);
 
         var response = RestAssured.given()
-                .port(config.getMainServicePort())
+                .port(testContext.getMainServicePort())
                 .contentType(ContentType.JSON)
                 .body(body)
                 .post("/api/v1/trainings");
@@ -90,7 +85,7 @@ public class TrainingWorkloadIntegrationSteps {
     @When("the trainee {string} is deleted from the main service")
     public void theTraineeIsDeleted(String traineeAlias) {
         var response = RestAssured.given()
-                .port(config.getMainServicePort())
+                .port(testContext.getMainServicePort())
                 .delete("/api/v1/trainees/{username}", testContext.getLastTraineeUsername());
 
         assertThat(response.getStatusCode()).isEqualTo(204);
@@ -102,7 +97,7 @@ public class TrainingWorkloadIntegrationSteps {
                 .atMost(Duration.ofSeconds(10))
                 .untilAsserted(() -> {
                     var response = RestAssured.given()
-                            .port(config.getWorkloadServicePort())
+                            .port(testContext.getWorkloadServicePort())
                             .queryParam("year", year)
                             .queryParam("month", month)
                             .get("/api/v1/workload/{username}", testContext.getLastTrainerUsername());
@@ -119,7 +114,7 @@ public class TrainingWorkloadIntegrationSteps {
                 .atMost(Duration.ofSeconds(10))
                 .untilAsserted(() -> {
                     var response = RestAssured.given()
-                            .port(config.getWorkloadServicePort())
+                            .port(testContext.getWorkloadServicePort())
                             .queryParam("year", year)
                             .get("/api/v1/workload/{username}", testContext.getLastTrainerUsername());
 
