@@ -10,6 +10,7 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -19,12 +20,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Setter
 public class TestContext {
     private Response lastResponse;
-
-    private String lastTraineeUsername;
-    private String lastTraineePassword;
-
-    private String lastTrainerUsername;
-    private String lastTrainerPassword;
+    private final Map<String, String> traineeUsernames = new LinkedHashMap<>();
+    private final Map<String, String> traineePasswords = new LinkedHashMap<>();
+    private final Map<String, String> trainerUsernames = new LinkedHashMap<>();
+    private final Map<String, String> trainerPasswords = new LinkedHashMap<>();
 
     private String jwtToken;
 
@@ -56,12 +55,11 @@ public class TestContext {
                 .post("/api/v1/auth/login");
 
         assertThat(response.getStatusCode())
-                .as("Login failed: %s", response.asString())
+                .as("Login failed for %s: %s", username, response.asString())
                 .isEqualTo(200);
 
         String token = response.jsonPath().getString("token");
-        assertThat(token).as("JWT token is null in login response: %s", response.asString()).isNotBlank();
-
+        assertThat(token).isNotBlank();
         this.jwtToken = token;
         return token;
     }
